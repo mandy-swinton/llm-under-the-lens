@@ -68,7 +68,6 @@ export const DynatraceBoothQuest = () => {
   const [score, setScore] = useState(0);
 
   const [modalState, setModalState] = useState(false);
-  const [gameStop, setGameStop] = useState(false);
   const [countdown, setCountdown]: any = useState(null);
 
   let sMin = 5;
@@ -89,11 +88,7 @@ export const DynatraceBoothQuest = () => {
       let gameclock = setInterval(updateClock, 1000)
       setCountdown(gameclock);
   }
-
-  const checkGameStop = () => {
-    return gameStop;
-  }
-
+  
   const scoreEvent = () => {
     const currentScore = score;
     const newScore = score + currentTime; 
