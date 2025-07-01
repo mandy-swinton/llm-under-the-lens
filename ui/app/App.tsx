@@ -4,6 +4,8 @@ import { Route, Routes } from "react-router-dom";
 import { Data } from "./pages/Data";
 import { Header } from "./components/Header";
 import { Home } from "./pages/Home";
+// import { DynatraceQuest } from "./pages/DynatraceQuest.tsx"; 
+import { DynatraceBoothQuest } from "./pages/DynatraceBoothQuest"; 
 
 export const App = () => {
   return (
@@ -13,8 +15,10 @@ export const App = () => {
       </Page.Header>
       <Page.Main>
         <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/data" element={<Data />} />
+          <Route path="/" element={<DynatraceBoothQuest />}  />
+          {/* <Route path="/dynatrace-quest" element={<DynatraceQuest />} /> */}
+          <Route path="/dynatrace-booth-quest" element={<DynatraceBoothQuest />} />
+          
         </Routes>
       </Page.Main>
     </Page>

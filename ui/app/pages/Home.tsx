@@ -37,7 +37,7 @@ export const Home = () => {
           imgSrc={
             theme === "light" ? "./assets/data.png" : "./assets/data_dark.png"
           }
-          name="Explore data"
+          name="Dynatrace Data"
         />
         <Card
           href="https://dt-url.net/developers"
