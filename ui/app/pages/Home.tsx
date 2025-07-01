@@ -74,6 +74,7 @@ export const DynatraceBoothQuest = () => {
   let time = sMin * 60;
   
   const startGame = () => {
+    setScore(0);
     udpateQuiz(currentUserId, false, true, false, false, false, false);
     insertTrackingEvent("start", currentUserId);
     const updateClock = () => {
@@ -87,6 +88,13 @@ export const DynatraceBoothQuest = () => {
     }
       let gameclock = setInterval(updateClock, 1000)
       setCountdown(gameclock);
+  }
+
+  const resetQuiz = () => {
+    udpateQuiz(undefined, true, false, false, false, false, false);
+    setScore(0);
+    clearInterval(countdown);
+    setDisplayTime("5" + ":" + "00");
   }
   
   const scoreEvent = () => {
@@ -227,7 +235,7 @@ export const DynatraceBoothQuest = () => {
                 {displayTime}
             </Flex>
             <Flex flexDirection="column">
-            <Button variant="accent" onClick={() => udpateQuiz(undefined, true, false, false, false, false, false)}>Reset</Button>
+            <Button variant="accent" onClick={() => resetQuiz()}>Reset</Button>
             </Flex>
             </Flex>
           </TitleBar.Suffix>
@@ -255,6 +263,7 @@ export const DynatraceBoothQuest = () => {
                 </Flex>
                 }
 
+                {(currentQuizState?.showUserIdInput==false) &&
                 <Flex width={"100%"} flexDirection="column">
                   <Flex flexDirection="row">
                   <p> Ah shoot. You're covering for a friend who took an early afternoon to make tee time. You totally owe him because of the one time you overslept after a concert, and he took over your executive presentation.
@@ -265,7 +274,7 @@ export const DynatraceBoothQuest = () => {
                     <p>Click into the <a href="https://hfy97933.apps.dynatrace.com/ui/apps/dynatrace.dashboards/dashboard/c07dde75-5f9d-40ac-b823-f84f17bd2cac#from=now%28%29-2h&to=now%28%29" target="_blank">linked dashboard</a> and use the link below the graphics to drill down into the issue!</p>
                   </Flex>
                 </Flex>
-        
+                }
 
                   {(currentQuizState?.showQuestionOne) && 
                   <Flex flexDirection="row" width={"100%"}>
