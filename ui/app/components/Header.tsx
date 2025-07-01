@@ -6,10 +6,10 @@ export const Header = () => {
   return (
     <AppHeader>
       <AppHeader.NavItems>
-        <AppHeader.AppNavLink as={Link} to="/" />
-        <AppHeader.NavItem as={Link} to="/data">
-          Explore Data
-        </AppHeader.NavItem>
+        <AppHeader.AppNavLink as={Link} to="/dynatrace-booth-quest" />
+        {/* <AppHeader.NavItem as={Link} to="/dynatrace-booth-quest">
+          Dynatrace Quest
+        </AppHeader.NavItem> */}
       </AppHeader.NavItems>
     </AppHeader>
   );

@@ -2,14 +2,50 @@
   "environmentUrl": "https://hfy97933.apps.dynatrace.com/",
   "app": {
     "name": "dynatrace-quest",
-    "version": "0.0.0",
+    "version": "0.0.3",
     "description": "A starting project with routing, fetching data, and charting",
     "id": "my.dynatrace.quest",
     "scopes": [
-      { "name": "storage:logs:read", "comment": "default template" }, 
-      { "name": "storage:buckets:read", "comment": "default template" },
-      { "name": "state:user-app-states:write", "comment": "default template" },
-      { "name": "state:user-app-states:read", "comment": "default template" }
+      {
+        "name": "storage:logs:read",
+        "comment": "default template"
+      },
+      {
+        "name": "storage:buckets:read",
+        "comment": "default template"
+      },
+      {
+        "name": "state:app-states:write",
+        "comment": "custom"
+      },
+      {
+        "name": "state:user-app-states:write",
+        "comment": "custom"
+      },
+      {
+        "name": "state:app-states:read",
+        "comment": "custom"
+      },
+      {
+        "name": "state:user-app-states:read",
+        "comment": "custom"
+      },
+      {
+        "name": "state:app-states:delete",
+        "comment": "custom"
+      },
+      {
+        "name": "state:user-app-states:delete",
+        "comment": "custom"
+      },
+      {
+        "name": "storage:events:write",
+        "comment": "used for inserting Business Events"
+      },
+      {
+        "name": "storage:bizevents:read",
+        "comment": "Check scoring data"
+      }
     ]
   }
 }
