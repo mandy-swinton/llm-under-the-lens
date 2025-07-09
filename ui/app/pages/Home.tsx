@@ -20,6 +20,7 @@ import { ProgressCircle } from '@dynatrace/strato-components/content';
 import { MessageContainer, Avatar } from '@dynatrace/strato-components-preview/content';
 import { Modal } from '@dynatrace/strato-components-preview/overlays';
 import { questionOne, questionTwo, questionThree, questionFour } from "../components/boothquestQuestions";
+import { businessEventsClient } from '@dynatrace-sdk/client-classic-environment-v2';
 
 export const DynatraceBoothQuest = () => {
 
@@ -76,7 +77,7 @@ export const DynatraceBoothQuest = () => {
   const startGame = () => {
     setScore(0);
     udpateQuiz(currentUserId, false, true, false, false, false, false);
-    insertTrackingEvent("start", currentUserId);
+    //insertTrackingEvent("start", currentUserId);
     const updateClock = () => {
         let min = Math.floor(time/60)
         let sec = time % 60
@@ -117,21 +118,35 @@ export const DynatraceBoothQuest = () => {
   const footer = (
     <Button
       data-testid="open-modal-button"
-      onClick={() => setModalState(false)}
+      onClick={() => {setModalState(false); insertTrackingEvent(score, currentUserId)}}
       variant="emphasized"
     >
-      Accept ALL the glory!
+      Submit your score for THE GLORY!
     </Button>
   );  
 
-  const insertTrackingEvent = (type: string, userId: string) => {
-    let input: trackingEventType = {
+  const insertTrackingEvent = (score: number, userId: string) => {
+    // let input: trackingEventType = {
+    //   id: userId,
+    //   type: type,
+    //   timestamp: Date.now()
+    // }
+
+    // const response = functions.call('send-tracking-event', {data: input}).then((res) => res.json());
+    let scoreEvent = {
+      'event.provider': 'dynatrace.quest',
+      'event.type': 'booth.score',
       id: userId,
-      type: type,
-      timestamp: Date.now()
+      score: score
     }
 
-    const response = functions.call('send-tracking-event', {data: input}).then((res) => res.json());
+    businessEventsClient
+      .ingest({
+        body: scoreEvent,
+        type: 'application/json; charset=utf-8',
+      })
+      .then(() => console.log('Event ingested'))
+      .catch((e) => console.error('Failed to ingest event: ' + e));
   }
 
   const udpateQuiz = (userId, id, one, two,three, four, finish) => {
@@ -193,7 +208,7 @@ export const DynatraceBoothQuest = () => {
         udpateQuiz(userId, false, true, true, true, true, true);
         scoreEvent();
       }            
-      insertTrackingEvent(question.title + ".correct", userId);
+      //insertTrackingEvent(question.title + ".correct", userId);
     }
     else {
       if(question.id === 1) {
@@ -208,7 +223,7 @@ export const DynatraceBoothQuest = () => {
       else if(question.id === 4) {
         setAnswerFourResult("incorrect");
       }
-      insertTrackingEvent(question + ".incorrect", userId);
+      //insertTrackingEvent(question + ".incorrect", userId);
     }
   }
 

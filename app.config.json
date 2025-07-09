@@ -2,7 +2,7 @@
   "environmentUrl": "https://hfy97933.apps.dynatrace.com/",
   "app": {
     "name": "dynatrace-quest",
-    "version": "0.0.3",
+    "version": "0.0.6",
     "description": "A starting project with routing, fetching data, and charting",
     "id": "my.dynatrace.quest",
     "scopes": [
