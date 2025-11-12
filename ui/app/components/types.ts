@@ -20,5 +20,6 @@ export type questions = {
     question: string,
     answer: string,
     answerOptions: [],
-    output: string
+    output: string,
+    emailLine: string
 };

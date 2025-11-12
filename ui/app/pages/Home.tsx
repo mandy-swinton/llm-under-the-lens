@@ -7,26 +7,31 @@ import {
   Switch,
   SelectV2
 } from '@dynatrace/strato-components-preview/forms';
+import { Strong } from "@dynatrace/strato-components/typography";
 import { Container, Flex } from "@dynatrace/strato-components/layouts";
 import { Page, TitleBar } from '@dynatrace/strato-components-preview/layouts';
 import { Heading, Paragraph } from "@dynatrace/strato-components/typography";
 import { Button } from "@dynatrace/strato-components/buttons";
 import Colors from "@dynatrace/strato-design-tokens/colors";
 import { Form } from "react-router-dom";
+import { EmailContainer } from "../components/EmailContainer";
+import {TitleScreen} from "../components/TitleScreen";
 import { trackingEventType, quizState } from "../components/types";
 import { functions } from '@dynatrace-sdk/app-utils';
 import { useSetUserAppState, useUserAppState, useAppState } from "@dynatrace-sdk/react-hooks";
 import { ProgressCircle } from '@dynatrace/strato-components/content';
 import { MessageContainer, Avatar } from '@dynatrace/strato-components-preview/content';
 import { Modal } from '@dynatrace/strato-components-preview/overlays';
-import { questionOne, questionTwo, questionThree, questionFour } from "../components/boothquestQuestions";
+import {intro, questionOne, questionTwo, questionThree, questionFour } from "../components/boothquestQuestions";
 import { businessEventsClient } from '@dynatrace-sdk/client-classic-environment-v2';
+import { title } from "process";
 
 export const DynatraceBoothQuest = () => {
 
   const { execute } = useSetUserAppState();
 
   const [currentQuizState, setQuizState] = useState<quizState>();
+
 
 
 
@@ -51,6 +56,8 @@ export const DynatraceBoothQuest = () => {
     })    
   }
 
+
+
   const [currentUserId, setCurrentUserId] = useState("");
 
   const [answerOne, setAnswerOne] = useState("");
@@ -70,6 +77,26 @@ export const DynatraceBoothQuest = () => {
 
   const [modalState, setModalState] = useState(false);
   const [countdown, setCountdown]: any = useState(null);
+
+  const sendEmail = () => {
+    setModalState(true);
+  }
+  const [emailState, setEmailState] = useState({
+    to: "the team",
+    body: "",
+    prevBody: "",
+    emailCallback: sendEmail,
+    isFinish: false
+  })
+
+  const startGameCallback = (userId: string) => {
+    setCurrentUserId(userId);
+    startGame();
+  }
+
+  const[titleState, setTitleState] = useState({
+    startGameCallback: startGameCallback
+  });
 
   let sMin = 5;
   let time = sMin * 60;
@@ -171,9 +198,13 @@ export const DynatraceBoothQuest = () => {
 
   const finishQuiz = (finish) => {
     if(finish===true) {
-      setModalState(true);
+      //setModalState(true);
+      const tempState = emailState;
+      tempState.isFinish = true;
+      setEmailState(tempState);    
       clearInterval(countdown);
       setCountdown(null)
+
 
     }
     console.log("SCORE ", score)
@@ -181,6 +212,7 @@ export const DynatraceBoothQuest = () => {
 
   const checkAnswer = (question, answer, userId) => {
     console.log("in check answer", answer, question, question.answer)
+    console.log("userId:", userId)
     if(answer === question.answer) {
         console.log("in check answer right")
       if(question.id === 1) {
@@ -207,7 +239,11 @@ export const DynatraceBoothQuest = () => {
         setAnswerFourResult("correct");
         udpateQuiz(userId, false, true, true, true, true, true);
         scoreEvent();
-      }            
+      }
+      const tempState = emailState;
+      tempState.prevBody = emailState.body;
+      tempState.body = emailState.body  + question.emailLine + "\n\n";
+      setEmailState(tempState);       
       //insertTrackingEvent(question.title + ".correct", userId);
     }
     else {
@@ -227,21 +263,22 @@ export const DynatraceBoothQuest = () => {
     }
   }
 
+
   return (
        
     <Page>
       <Page.Main>
         <TitleBar>
           {/* <TitleBar.Prefix><DynatraceSignetIcon /></TitleBar.Prefix> */}
-          <TitleBar.Title>Save the Turtles </TitleBar.Title>
+          <TitleBar.Title>LLM Under the Lens: A Dynatrace Quest  </TitleBar.Title>
           <TitleBar.Subtitle>
-            Play the Dynatrace Quest and earn a high score. 
+            Play the Dynatrace Quest and find out what your chat bot is doing. 
           </TitleBar.Subtitle>
           <TitleBar.Suffix>
             <Flex flexDirection="row">
             {(currentQuizState?.userId!=undefined) && <Flex flexDirection="column" marginRight={8}>    <Avatar abbreviation="#1">
                 <Avatar.Label>{currentQuizState.userId}</Avatar.Label>
-                <Avatar.Subtitle>Saviour of the Turtles</Avatar.Subtitle>
+                <Avatar.Subtitle>Proud Bot Observer</Avatar.Subtitle>
               </Avatar></Flex>}
             <Flex flexDirection="column" marginRight={8}>
                Score: {score}
@@ -255,45 +292,32 @@ export const DynatraceBoothQuest = () => {
             </Flex>
           </TitleBar.Suffix>
         </TitleBar>
+        <TitleScreen titleState={titleState} />
 
         {!data && <ProgressCircle />}
         {data && 
-        <Flex  flexDirection="column">
-              {/* {JSON.parse(data!.value).showUserIdInput &&   */}
-              {(currentQuizState?.showUserIdInput) && 
-                <Flex id="introduction" flexDirection="column">
-                <h4>To get started, please enter your name (or nickname) below. </h4>
-
-                <Flex marginBottom={12}>
-                <FormField>
-                  <Label>Name or nickname</Label>
-                  <TextInput style={{ width: '250px' }} placeholder="Enter your name to get started!"  onChange={(userId) => setCurrentUserId(userId)} />
-                </FormField>
-                </Flex>
-
-                <Flex marginBottom={24} >
-                <Button variant="accent" width="250px" onClick={() =>startGame()}>Start Game!</Button>
-
-                </Flex>        
-                </Flex>
-                }
+        <Flex  flexDirection="row">
+          <Flex flexDirection="column" >
+            <Flex flexDirection="row">
 
                 {(currentQuizState?.showUserIdInput==false) &&
                 <Flex width={"100%"} flexDirection="column">
                   <Flex flexDirection="row">
-                  <p> Ah shoot. You're covering for a friend who took an early afternoon to make tee time. You totally owe him because of the one time you overslept after a concert, and he took over your executive presentation.
-                      His boss is messaging him saying the Business KPI dashboard is showing red. And red is a bad color! You gotta figure out why, and quick! </p>
+                  <p> {intro.intro} </p>
                   </Flex>
                    <Flex flexDirection="row">
 
-                    <p>Click into the <a href="https://hfy97933.apps.dynatrace.com/ui/apps/dynatrace.dashboards/dashboard/c07dde75-5f9d-40ac-b823-f84f17bd2cac#from=now%28%29-2h&to=now%28%29" target="_blank">linked dashboard</a> and use the link below the graphics to drill down into the issue!</p>
+                    <p>Click into the <a href="https://dhu66396.apps.dynatrace.com/ui/apps/dynatrace.dashboards/dashboard/8bb10e58-ff9a-4cff-b93b-09d6a4760a7c#from=now%28%29-24h&to=now%28%29&tileIds=&vfilter_Phrase=bali" target="_blank">linked dashboard</a> and use the link below the graphics to drill down into the issue!</p>
                   </Flex>
                 </Flex>
                 }
+            </Flex>
+            <Flex flexDirection="row">
+                <Flex flexDirection="column">
 
                   {(currentQuizState?.showQuestionOne) && 
                   <Flex flexDirection="row" width={"100%"}>
-                  <Container variant="minimal" width={700} marginTop={12} id="question-1">
+                  <Container variant="accent" color="primary"width={700} marginTop={12} id="question-1">
                     <h1>{questionOne.title}</h1>
                     {questionOne.question}
 
@@ -349,7 +373,7 @@ export const DynatraceBoothQuest = () => {
                   {(currentQuizState?.showQuestionTwo) && 
                   
                   <Flex flexDirection="row" width={"100%"}>
-                <Container variant="minimal" width={700} marginTop={12}  id="question-2">
+                <Container variant="accent" color="primary" width={700} marginTop={12}  id="question-2">
                   <h1>{questionTwo.title}</h1>
                     {questionTwo.question}
 
@@ -406,7 +430,7 @@ export const DynatraceBoothQuest = () => {
 
                 {(currentQuizState?.showQuestionThree) && 
                   <Flex flexDirection="row" width={"100%"}>
-                  <Container variant="minimal" width={700} marginTop={12} id="question-3">
+                  <Container variant="accent" color="primary" width={700} marginTop={12} id="question-3">
                     <h1>{questionThree.title}</h1>
                     {questionThree.question}
 
@@ -461,7 +485,7 @@ export const DynatraceBoothQuest = () => {
 
                    {(currentQuizState?.showQuestionFour) && 
                   <Flex flexDirection="row" width={"100%"}>
-                  <Container variant="minimal" width={700} marginTop={12} id="question-4">
+                  <Container variant="accent" color="primary" width={700} marginTop={12} id="question-4">
                     <h1>{questionFour.title}</h1>
                     {questionFour.question}
 
@@ -512,7 +536,16 @@ export const DynatraceBoothQuest = () => {
                       }                       
                   </Container>
                   </Flex>
+                  
                   }
+                </Flex>
+                 {(currentQuizState?.showUserIdInput==false) &&
+                  <Flex className="emailFlexContainer" flexDirection="column" marginBottom={24}>
+                    <EmailContainer emailState={emailState} />
+                  </Flex>
+        }
+              </Flex>
+
 
                 <Modal
                   title="Congratulations!"
@@ -525,10 +558,9 @@ export const DynatraceBoothQuest = () => {
                     You have saved the Turtles and will now be entered into the prize draw, nice one.
                   </Paragraph>
                 </Modal>
-
-                
-            </Flex>    
-         }      
+              </Flex>
+            </Flex>
+         }    
       </Page.Main>
     </Page>
   );

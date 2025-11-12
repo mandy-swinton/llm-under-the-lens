@@ -25,17 +25,21 @@ export const DynatraceQuest = () => {
 
   const { execute } = useSetUserAppState();
 
-  const [currentQuizState, setQuizState] = useState<quizState>();
-
-
-
-  const defaultQuizState = {
-    "userId": null,
+    const defaultQuizState: quizState = {
+    "userId": "",
     "showUserIdInput": true,
     "showQuestionOne": false,
     "showQuestionTwo": false,
+    "showQuestionThree": false,
+    "showQuestionFour": false,
     "finish": false
   }   
+
+  const [currentQuizState, setQuizState] = useState<quizState>(defaultQuizState);
+
+
+
+
 
   const { data, refetch } = useUserAppState({ key: 'quiz-state' });
 

@@ -1,62 +1,65 @@
 export const intro = {
-    intro: `Ah shoot. You're covering for a friend who took an early afternoon to make tee time. You totally owe him because of the one time you overslept after a concert, and he took over your executive presentation.
-            His boss is messaging him saying the Business KPI dashboard is showing red. And red is a bad color! You gotta figure out why, and quick! 
-            Click into the linked dashboard and use the link below the graphics to drill down into the issue!`
+    intro: `Your company spun up a wonderful LLM chat bot to help customers get travel information. It's all set up so it should just work. Right? ...Right?
+            Maybe you should check.
+            Click into the linked dashboard to see how Dynatrace is observing the chat bot's performance!`
 }
 
 export const questionOne = {
     id: 1, 
-    title: "1 - Failing Step",
-    question: 'Which step in the Business Flow is causing the deviation in the business KPI?',
-    answer: "Offer sent to Turtle",
+    title: "1 - Customer Feedback",
+    question: 'The Chatbot has the option to submit a thumbs up or down after each interaction. We\'ve compiled a tile showing the ratio of negative to positive feedback.  In the last 24 hours, is the ratio reflect poor, concerning, or good performance?',
+    answer: "Poor - Red",
     answerOptions: [
-        "Offer sent to Turtle",
-        "Documents uploaded",
-        "Manual checks",
-        "Internal review"
+        "Good - Green",
+        "Concerning - Yellow",
+        "Poor - Red"
     ],
-       output: "That's it! That's the failing step. Now you just need to figure out what is causing it so we can fix it!"
+       output: "Yikes! That's a ton of negative responses. Let's figure out why there are so many negatives!",
+       emailLine:"Dear Website Team,\nI am writing to inform you about an issue with our LLM chat bot that is affecting customer satisfaction."
 }
 
 export const questionTwo = {
     id: 2, 
-    title: "2 - Business Exception",
-    question: 'Use the KPI drill down at the top of the screen to drill down on the Errors to find out the technical root cause. Look for any problems summaries that Dynatrace auto created. Which back-end entity is causing the issue?',
-    answer: "com.dynatrace.demo.DemoApplication",
+    title: "2 - Output Investigation",
+    question: 'Since there are so much negative feedback, let\'s see what the bot is actually saying. Find the table showing the LLM Outputs and see what the most common response is.',
+    answer: "I'm designed to be your personal travel advisor! ...",
     answerOptions: [
-        "com.dynatrace.were.still.using.java",
-        "com.dynatrace.turtles.Forever",
-        "com.dynatrace.demo.DemoApplication",
-        "com.dynatrace.com.dynatrace"
+        "Visit Bali for wind sports like kite and windsurfing...",
+        "Top sights to see in Prague: ...",
+        "San Francisco, known for the Golden Gate Bridge...",
+        "I'm designed to be your personal travel advisor! ..."
     ],
-    output: "That's right! It's that one service!"    
+    output: "Hey! That's what the model says when it doesn't know the answer. Let's see why it's confused!",
+    emailLine: "We have found that the bot is not helping users."  
 }
 
 export const questionThree = {
     id: 3, 
     title: "3 - Culprit",
-    question: 'These errors don\'t suddenly happen, something must have changed! Open the entity details and see what Events have happened! Someone else to blame for this would be nice. Who authorised the change?',
-    answer: "Michelangelo Lagoon",
+    question: 'Look for the table showing the improper prompts. What is the pattern in the incorrect prompts that is causing the model to be confused?',
+    answer: "Irrelevant Questions",
     answerOptions: [
-        "Myrtle Turtle",
-        "Michelangelo Lagoon",
-        "Sheldon Green",
-        "Crush Shell"
+        "Improper Language",
+        "Irrelevant Questions",
+        "Bad Formatting",
+        "Nonsensical Locations"
     ],
-    output: "That's right! Classic Lagoon!"    
+    output: "Weird that our users are asking about Shakespeare. We've got to be more clear about what our bot can help with.",
+    emailLine: "That's because the users are confused about what the bot can help with."
 }
 
 export const questionFour = {
     id: 4, 
     title: "4 - Resolution",
-    question: 'Alright! Now that you know who caused the change. What are you going to do next?',
-    answer: "Alert the deployment team and tell the boss everything is taken care of",
+    question: 'We should submit a ticket to our website team to make it more clear this is a travel advisor bot. In order to get our ticket prioritized, let\'s figure out how much this is costing us. Use the Phrase variable on the top of the dashboard to filter the outputs. The Analysis tiles at the bottom of the dashboard will use that to populate. Pick the closest answer.',
+    answer: "500",
     answerOptions: [
-        "Burn down your computer",
-        "Quit and never return",
-        "Hide in the supply closet",
-        "Alert the deployment team and tell the boss everything is taken care of"
+        "100",
+        "500",
+        "1000",
+        "5000"
     ],
-    output: "Woohoo! You did it!"    
+    output: "Yikes! There goes our company Pizza budget for the month...",
+    emailLine: "That is costing us like 500+ dollars day. Could we remove the Shakespear themeing from the website please?\nBest, \n A concerned Dynatrace Quest Player"
 }
 
