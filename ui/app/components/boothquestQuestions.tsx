@@ -60,6 +60,6 @@ export const questionFour = {
         "5000"
     ],
     output: "Yikes! There goes our company Pizza budget for the month...",
-    emailLine: "That is costing us like 500+ dollars day. Could we remove the Shakespear themeing from the website please?\nBest, \n A concerned Dynatrace Quest Player"
-}
+    emailLine: "That is costing us like 500+ dollars a day. Could we remove the Shakespeare theming from the website please?\nBest, \n A concerned Dynatrace Quest Player"
+};
 

@@ -90,8 +90,8 @@ export const DynatraceBoothQuest = () => {
   })
 
   const startGameCallback = (userId: string) => {
-    setCurrentUserId(userId);
-    startGame();
+    //setCurrentUserId(userId);
+    startGame(userId);
   }
 
   const[titleState, setTitleState] = useState({
@@ -101,10 +101,10 @@ export const DynatraceBoothQuest = () => {
   let sMin = 5;
   let time = sMin * 60;
   
-  const startGame = () => {
+  const startGame = (userId: string) => {
     setScore(0);
-    udpateQuiz(currentUserId, false, true, false, false, false, false);
-    //insertTrackingEvent("start", currentUserId);
+    udpateQuiz(userId, false, true, false, false, false, false);
+    //insertTrackingEvent("start", userId);
     const updateClock = () => {
         let min = Math.floor(time/60)
         let sec = time % 60
@@ -317,7 +317,7 @@ export const DynatraceBoothQuest = () => {
 
                   {(currentQuizState?.showQuestionOne) && 
                   <Flex flexDirection="row" width={"100%"}>
-                  <Container variant="accent" color="primary"width={700} marginTop={12} id="question-1">
+                  <Container variant="accent" color="primary" minWidth={700} width={"100%"} marginTop={12} id="question-1">
                     <h1>{questionOne.title}</h1>
                     {questionOne.question}
 

@@ -8,7 +8,7 @@ export const useTypeWriter = (content = '') => {
     const generateContent = () => {
         setAnimatedContent((prevAnimatedContent) => {
             const charCount = prevAnimatedContent.length;
-            if (prevAnimatedContent.length + 1 !== content.length) setTimeout(generateContent, 90);
+            if (prevAnimatedContent.length + 1 !== content.length) setTimeout(generateContent, 70);
 
             return prevAnimatedContent + content[charCount];
         });
