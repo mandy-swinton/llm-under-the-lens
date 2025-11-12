@@ -294,7 +294,6 @@ export const DynatraceBoothQuest = () => {
         </TitleBar>
         <TitleScreen titleState={titleState} />
 
-        {!data && <ProgressCircle />}
         {data && 
         <Flex  flexDirection="row">
           <Flex flexDirection="column" >
