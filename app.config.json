@@ -2,7 +2,7 @@
   "environmentUrl": "https://dhu66396.apps.dynatrace.com/",
   "app": {
     "name": "LLM Under the Lens",
-    "version": "0.0.8",
+    "version": "0.0.12",
     "description": "A starting project with routing, fetching data, and charting",
     "id": "my.under.the.lens",
     "scopes": [

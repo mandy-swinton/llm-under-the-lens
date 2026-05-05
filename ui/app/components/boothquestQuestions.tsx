@@ -7,7 +7,7 @@ export const intro = {
 export const questionOne = {
     id: 1, 
     title: "1 - Customer Feedback",
-    question: 'The Chatbot has the option to submit a thumbs up or down after each interaction. We\'ve compiled a tile showing the ratio of negative to positive feedback.  In the last 24 hours, is the ratio reflect poor, concerning, or good performance?',
+    question: 'The Chatbot has the option to submit a thumbs up or down after each interaction. We\'ve compiled a tile showing the ratio of negative to positive feedback.  In the last 24 hours, does the ratio reflect poor, concerning, or good performance?',
     answer: "Poor - Red",
     answerOptions: [
         "Good - Green",
@@ -52,7 +52,7 @@ export const questionFour = {
     id: 4, 
     title: "4 - Resolution",
     question: 'We should submit a ticket to our website team to make it more clear this is a travel advisor bot. In order to get our ticket prioritized, let\'s figure out how much this is costing us. Use the Phrase variable on the top of the dashboard to filter the outputs. The Analysis tiles at the bottom of the dashboard will use that to populate. Pick the closest answer.',
-    answer: "500",
+    answer: "1000",
     answerOptions: [
         "100",
         "500",
@@ -60,6 +60,6 @@ export const questionFour = {
         "5000"
     ],
     output: "Yikes! There goes our company Pizza budget for the month...",
-    emailLine: "That is costing us like 500+ dollars a day. Could we remove the Shakespeare theming from the website please?\nBest, \n A concerned Dynatrace Quest Player"
+    emailLine: "That is costing us like 1000+ dollars a day. Could we remove the Shakespeare theming from the website please?\nBest, \n A concerned Dynatrace Quest Player"
 };
 

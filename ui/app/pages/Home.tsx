@@ -316,7 +316,7 @@ export const DynatraceBoothQuest = () => {
 
                   {(currentQuizState?.showQuestionOne) && 
                   <Flex flexDirection="row" width={"100%"}>
-                  <Container variant="accent" color="primary" minWidth={700} width={"100%"} marginTop={12} id="question-1">
+                  <Container variant="accent" color="primary" minWidth={600} width={"100%"} marginTop={12} id="question-1">
                     <h1>{questionOne.title}</h1>
                     {questionOne.question}
 
@@ -372,7 +372,7 @@ export const DynatraceBoothQuest = () => {
                   {(currentQuizState?.showQuestionTwo) && 
                   
                   <Flex flexDirection="row" width={"100%"}>
-                <Container variant="accent" color="primary" width={700} marginTop={12}  id="question-2">
+                <Container variant="accent" color="primary" width={"100%"} minWidth={600} marginTop={12}  id="question-2">
                   <h1>{questionTwo.title}</h1>
                     {questionTwo.question}
 
@@ -429,7 +429,7 @@ export const DynatraceBoothQuest = () => {
 
                 {(currentQuizState?.showQuestionThree) && 
                   <Flex flexDirection="row" width={"100%"}>
-                  <Container variant="accent" color="primary" width={700} marginTop={12} id="question-3">
+                  <Container variant="accent" color="primary" minWidth={600} width={"100%"} marginTop={12} id="question-3">
                     <h1>{questionThree.title}</h1>
                     {questionThree.question}
 
@@ -484,7 +484,7 @@ export const DynatraceBoothQuest = () => {
 
                    {(currentQuizState?.showQuestionFour) && 
                   <Flex flexDirection="row" width={"100%"}>
-                  <Container variant="accent" color="primary" width={700} marginTop={12} id="question-4">
+                  <Container variant="accent" color="primary" width={"100%"} minWidth={600} marginTop={12} id="question-4">
                     <h1>{questionFour.title}</h1>
                     {questionFour.question}
 
